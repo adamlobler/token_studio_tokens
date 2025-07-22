@@ -1,0 +1,12 @@
+{
+  "button": {
+    "surface": {
+      "value": "{background.interactive.primary.base}",
+      "type": "color"
+    },
+    "text": {
+      "value": "{text.onColor}",
+      "type": "color"
+    }
+  }
+}

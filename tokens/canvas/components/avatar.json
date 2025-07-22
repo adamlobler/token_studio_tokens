@@ -1,0 +1,130 @@
+{
+  "avatar": {
+    "background": {
+      "value": "{background.base}",
+      "type": "color"
+    },
+    "borderColor": {
+      "value": "{stroke.base}",
+      "type": "color"
+    },
+    "borderWidthSmall": {
+      "value": "{border.width.sm}",
+      "type": "borderWidth"
+    },
+    "BorderWidthMedium": {
+      "value": "{border.width.md}",
+      "type": "borderWidth"
+    },
+    "boxShadow": {
+      "x": {
+        "value": "0",
+        "type": "x"
+      },
+      "y": {
+        "value": "0",
+        "type": "y"
+      },
+      "blur": {
+        "value": "{size.size_16}",
+        "type": "blur"
+      },
+      "spread": {
+        "value": "0",
+        "type": "spread"
+      },
+      "color": {
+        "value": "rgba(45,59,69,0.12)",
+        "type": "color"
+      },
+      "type": {
+        "value": "dropShadow",
+        "type": "type"
+      }
+    },
+    "fontFamily": {
+      "value": "{fontFamily.heading}",
+      "type": "fontFamilies"
+    },
+    "fontWeight": {
+      "value": "{body.strong}",
+      "type": "fontWeights"
+    },
+    "color": {
+      "value": "{color.blue.45}",
+      "type": "color"
+    },
+    "colorShamrock": {
+      "value": "{color.green.45}",
+      "type": "color"
+    },
+    "colorBarney": {
+      "value": "{color.blue.45}",
+      "type": "color"
+    },
+    "colorCrimson": {
+      "value": "{color.red.45}",
+      "type": "color"
+    },
+    "colorFire": {
+      "value": "{color.orange.45}",
+      "type": "color"
+    },
+    "colorLicorice": {
+      "value": "{color.grey.125}",
+      "type": "color"
+    },
+    "colorAsh": {
+      "value": "{color.grey.45}",
+      "type": "color"
+    },
+    "aiTopGradientColor": {
+      "value": "{color.violet.45}",
+      "type": "color"
+    },
+    "aiBottomGradientColor": {
+      "value": "{color.sea.45}",
+      "type": "color"
+    },
+    "aiFontColor": {
+      "value": "{color.white.10}",
+      "type": "color"
+    },
+    "textDefault": {
+      "fontFamily": {
+        "value": "{fontFamily.base}",
+        "type": "fontFamilies"
+      },
+      "fontWeight": {
+        "value": "{fontWeights.bold}",
+        "type": "fontWeights"
+      },
+      "fontsize": {
+        "value": "{size.size_20}",
+        "type": "fontsize"
+      },
+      "lineHeight": {
+        "value": "{size.size_48}",
+        "type": "lineHeights"
+      }
+    },
+    "textLarge": {
+      "fontFamily": {
+        "value": "{fontFamily.base}",
+        "type": "fontFamilies"
+      },
+      "fontWeight": {
+        "value": "{fontWeights.bold}",
+        "type": "fontWeights"
+      },
+      "fontsize": {
+        "value": "{size.size_32}",
+        "type": "fontsize"
+      },
+      "lineHeight": {
+        "value": "{size.size_48}",
+        "type": "lineHeights"
+      }
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "tokenSetOrder": [
+    "primitives/default",
+    "rebrand/semantic/rebrandLight",
+    "rebrand/semantic/rebrandDark",
+    "rebrand/components/avatar",
+    "rebrand/components/button",
+    "canvas/semantic/canvasHightContrast",
+    "canvas/semantic/canvas",
+    "canvas/components/avatar",
+    "canvas/components/button"
+  ]
+}
