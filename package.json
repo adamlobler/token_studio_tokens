@@ -1,0 +1,16 @@
+{
+    "name": "tokenstudio",
+    "version": "1.0.0",
+    "type": "module",
+    "main": "instui/index.ts",
+    "scripts": {
+        "start": "node --loader ts-node/esm instui/index.ts"
+    },
+    "devDependencies": {
+        "ts-node": "^10.9.2",
+        "typescript": "^5.8.3"
+    },
+    "dependencies": {
+        "prettier": "^3.6.2"
+    }
+}
