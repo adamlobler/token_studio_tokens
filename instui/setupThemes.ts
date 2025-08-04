@@ -96,7 +96,55 @@ const setupThemes = (targetPath) => {
         componentFileContent
       );
     });
+
+    //index file
+    const componentImports = themeData[theme].components
+      .map((componentpath) => {
+        const componentName =
+          componentpath.split("/")[componentpath.split("/").length - 1];
+
+        return `import ${componentName} from "./components/${componentName}"`;
+      })
+      .join("\n");
+    const componentNames = themeData[theme].components
+      .map(
+        (componentpath) =>
+          componentpath.split("/")[componentpath.split("/").length - 1]
+      )
+      .join(",\n");
+    const indexFileContent = `
+      import primitives from "./primitives";
+      import semantics from "./semantics";
+      ${componentImports}
+
+      const theme = {
+        primitives,
+        semantics,
+        components: {
+          ${componentNames}
+        },
+      };
+
+      export default theme
+      `;
+    createFile(`${themePath}/index.ts`, indexFileContent);
   });
+
+  // export index.ts
+  const themeImports = Object.keys(themeData)
+    .map((theme) => `import ${theme} from "./${theme}"`)
+    .join("\n");
+  const themeExports = Object.keys(themeData)
+    .map((theme) => theme)
+    .join(",\n");
+
+  const exportIndexFileContent = `
+    ${themeImports}
+    export {
+      ${themeExports}
+    }
+  `;
+  createFile(`${targetPath}/index.ts`, exportIndexFileContent);
 };
 
 export default setupThemes;
