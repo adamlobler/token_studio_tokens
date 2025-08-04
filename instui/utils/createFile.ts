@@ -56,8 +56,10 @@ const createFile = (filePath, fileContent) => {
     fs.unlinkSync(filePath);
   }
 
+  fs.mkdirSync(filePath.split("/").slice(0, -1).join("/"), { recursive: true });
   fs.writeFileSync(filePath, `${license} ${fileContent}`);
-  execSync(`npx prettier --write ${filePath}`);
+  // execSync(`npx prettier --write ${filePath}`);
+  execSync(`npx prettier --write ${filePath} --ignore-path .prettierignore`);
 };
 
 export default createFile;

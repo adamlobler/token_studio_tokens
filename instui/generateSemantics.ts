@@ -74,31 +74,6 @@ export const resolveTypeReferences = (semantics, key?: string) => {
   return `${typeof value}, `;
 };
 
-export const generateTypeData = (semantics, key?: string) => {
-  const value = key ? semantics[key] : semantics;
-
-  if (typeof value === "object") {
-    return Object.keys(value).reduce((acc, key, index) => {
-      if (typeof value[key] === "object") {
-        return (
-          acc +
-          `${key}: {${generateTypeData(value, key)}}${index + 1 === Object.keys(value).length ? "" : ", "}`
-        );
-      }
-      return acc + `${key}: ${generateTypeData(value, key)}`;
-    }, "");
-  }
-
-  if (isReference(value)) {
-    return `Primitives${value
-      .slice(1, -1)
-      .split(".")
-      .map((val) => `['${val}']`)
-      .join("")}, `;
-  }
-  return `${typeof value}, `;
-};
-
 const generateSemantics = (data) => {
   const formattedSemantic = formatSemantic(data);
 

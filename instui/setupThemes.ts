@@ -4,6 +4,9 @@ import { generatePrimitives, generateType } from "./generatePrimitives.js";
 import generateSemantics, {
   generateSemanticsType,
 } from "./generateSemantics.js";
+import generateComponent, {
+  generateComponentType,
+} from "./generateComponents.js";
 
 const rawData = fs.readFileSync("tokens.json");
 const input = JSON.parse(rawData.toString());
@@ -29,12 +32,17 @@ export const transformThemes = (themes) =>
     return { ...acc, [theme.name]: tokenSets };
   }, {});
 
+const capitalize = (str) => str.charAt(0).toUpperCase() + str.slice(1);
+
 const setupThemes = (targetPath) => {
   const themeData = transformThemes(input["$themes"]);
+
   Object.keys(themeData).forEach((theme) => {
     const themePath = `${targetPath}/${theme}`;
     fs.rmSync(themePath, { recursive: true, force: true });
     fs.mkdirSync(themePath, { recursive: true });
+
+    // primitives
     const primitives = generatePrimitives(input[themeData[theme].primitives]);
     const primitiveTypes = generateType(primitives);
 
@@ -47,6 +55,7 @@ const setupThemes = (targetPath) => {
 
     createFile(`${themePath}/primitives.ts`, primitivesFileContent);
 
+    // semantics
     const semantics = generateSemantics(input[themeData[theme].semantic]);
     const semanticsTypes = generateSemanticsType(
       input[themeData[theme].semantic]
@@ -55,12 +64,38 @@ const setupThemes = (targetPath) => {
         import primitives from "./primitives.js"
         import type {Primitives} from "./primitives.js"
 
-        type Semantics = ${semanticsTypes}
+        export type Semantics = ${semanticsTypes}
 
         const semantics: Semantics = {${semantics}}
         export default semantics
           `;
     createFile(`${themePath}/semantics.ts`, semanticsFileContent);
+
+    //components
+    themeData[theme].components.forEach((componentpath) => {
+      const componentName =
+        componentpath.split("/")[componentpath.split("/").length - 1];
+
+      const component = generateComponent(input[componentpath][componentName]);
+      const componentTypes = generateComponentType(
+        input[componentpath][componentName]
+      );
+
+      const componentFileContent = `
+        import semantics from "../semantics.js"
+        import type {Semantics} from "../semantics.js"
+
+        type ${capitalize(componentName)} = ${componentTypes}
+
+        const ${componentName}: ${capitalize(componentName)} = {${component}}
+        export default ${componentName}
+          `;
+
+      createFile(
+        `${themePath}/components/${componentName}.ts`,
+        componentFileContent
+      );
+    });
   });
 };
 
